@@ -14,8 +14,9 @@ dependencies = [
     "regex>=2024.11.6", # more powerful regex than the builtin `re` module
     "submitit>=1.5.2", # job submission for SLURM
     "tiktoken>=0.9.0",
-    "torch~=2.6.0; sys_platform != 'darwin' or platform_machine != 'x86_64'",
-    "torch~=2.2.2; sys_platform == 'darwin' and platform_machine == 'x86_64'", # Intel Macs
+    "torch~=2.7.0",
+    # "torch~=2.6.0; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    # "torch~=2.2.2; sys_platform == 'darwin' and platform_machine == 'x86_64'", # Intel Macs
     "tqdm>=4.67.1",
     "wandb>=0.19.7",
 ]
@@ -25,6 +26,21 @@ dependencies = [
 [tool.setuptools.packages.find]
 include = ["cs336_basics"]
 
+[[tool.uv.index]]
+name = "tuna"
+url = "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple"
+
+[[tool.uv.index]]
+name = "pytorch-rocm6.3"
+url = "https://download.pytorch.org/whl/rocm6.3"
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-rocm6.3"},
+]
+pytorch-triton-rocm = [
+  { index = "pytorch-rocm6.3"},
+]
 
 [tool.uv]
 package = true
